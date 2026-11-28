@@ -1,0 +1,114 @@
+# Step 6: Configure Pipeline Connections and Initialize the Pipeline
+
+After creating the pipeline and selecting the development strategy, the next step is to configure the pipeline connections and associate the actual Salesforce environments with the pipeline.
+
+## 6.1 Configure Pipeline Connections
+
+Copado automatically generates default Pipeline Connection References when creating a sequential pipeline. These references define how changes move between environments.
+
+We need to update these connections according to our project's deployment structure.
+
+**Important Note:** The environment names and Git branch names mentioned below, such as `Dev1DataCloud`, `Dev2DataCloud`, `StagingDataCloud`, `dev1datacloud`, and `stagingdatacloud`, are temporary example values used for demonstration purposes only. Replace them with the actual Salesforce environment names and corresponding Git branch names used in your project.
+
+Follow these steps:
+
+1. Open your **Learn Copado** pipeline.
+2. Navigate to the **Structure** tab.
+3. Review the existing Pipeline Connection References.
+4. Delete the unwanted or unnecessary connection references.
+5. Select the **DEV1** Pipeline Connection Reference and update the following details:
+
+| Field | Example Value |
+|---|---|
+| Source Environment | Dev1DataCloud |
+| Source Branch | dev1datacloud |
+| Destination Environment | StagingDataCloud |
+| Destination Branch | stagingdatacloud |
+
+6. Repeat the configuration for the **DEV2DataCloud** and **StagingDataCloud** connections, according to your project's deployment structure.
+7. Verify that all source and destination environments and their corresponding Git branches are configured correctly.
+
+**Note:** Make sure the final Pipeline Connection References match the actual deployment flow defined for your project.
+
+## 6.2 Authenticate Salesforce Environments
+
+After configuring the Pipeline Connection References, we need to associate and authenticate the Salesforce environments in Pipeline Builder.
+
+1. Navigate to **Pipeline Builder**.
+2. Select each environment and verify its Salesforce org association.
+3. Authenticate the environments using the appropriate credentials.
+4. Start with the Production environment and continue with the remaining environments.
+5. Verify that all environments are successfully authenticated.
+
+**Important:** If you have already created and authenticated credentials in Step 4, check whether those existing credentials can be associated with the pipeline environments before creating new credential records.
+
+## 6.3 Activate the Pipeline
+
+Once all the environments are configured and authenticated:
+
+1. Review the complete pipeline structure.
+2. Verify that the environment connections and Git branches are correct.
+3. Click **Activate** to activate the pipeline.
+
+Your sequential development pipeline is now configured and active.
+
+## 6.4 Initialize the Pipeline
+
+Pipeline initialization is the final step in preparing the Copado pipeline for deployment activities.
+
+To initialize the pipeline:
+
+1. Navigate to your **Learn Copado** pipeline.
+2. Locate and click the **Initialize** button.
+3. Follow the initialization process and wait for it to complete successfully.
+
+### Why Do We Need to Initialize the Pipeline?
+
+Pipeline initialization prepares the Git repository and establishes the initial relationship between Salesforce environments and their corresponding Git branches.
+
+During initialization, Copado performs the following activities:
+
+**1. Creates the required Git folder structure**
+
+Copado prepares the required source-code folder structure in the Git repository.
+
+For example, in an SFDX source-format pipeline:
+
+`force-app/main/default`
+
+**2. Creates the required Git branches**
+
+Copado creates the Git branches corresponding to the environments configured in the pipeline.
+
+For example:
+- dev1datacloud
+- dev2datacloud
+- stagingdatacloud
+
+**3. Creates the initial production baseline**
+
+Copado retrieves the relevant metadata from the connected Production org and commits it to the main or master branch.
+
+This establishes an initial baseline for tracking future metadata changes.
+
+**4. Creates Git Snapshot records**
+
+Copado creates Git Snapshot records that associate Salesforce environments with their corresponding Git branches.
+
+These snapshots help Copado track metadata changes and support subsequent commit, promotion, and deployment activities.
+
+## Expected Outcome
+
+Congratulations! Your Copado pipeline setup is complete.
+
+By the end of this step, you should have:
+
+1. Configured the required Pipeline Connection References.
+2. Associated and authenticated all Salesforce environments.
+3. Activated the sequential development pipeline.
+4. Successfully initialized the pipeline.
+5. Established the initial Git repository structure, branches, and baseline.
+
+Your Copado pipeline is now ready for development and deployment activities.
+
+You can proceed to the next stage: creating user stories, committing Salesforce metadata changes, and promoting them across environments.
