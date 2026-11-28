@@ -1,0 +1,114 @@
+# Step 6: Create a New Pipeline in Copado
+
+After creating and authenticating the Salesforce credentials, the next step is to create a deployment pipeline in Copado.
+
+## 5.1 Create a New Pipeline
+
+1. Open the **CMC SFDX** application.
+2. Navigate to the **Pipelines** tab.
+3. Click **New**.
+4. Enter the following details:
+
+| Field | Value |
+|---|---|
+| Pipeline Name | Learn Copado |
+| Platform | SFDX |
+| Project | Select **Create a New Project** and enter `Learn Copado`. |
+| Git Repository | Select the option to create a new repository. |
+
+5. Click **Next**.
+
+## 5.2 Configure Git Repository
+
+1. Select **Manual Configuration** (or On-Premise, depending on the available setup).
+2. Enter the following details:
+
+| Field | Value |
+|---|---|
+| Git Provider | GitHub |
+| URI | Copy and paste your GitHub repository URI. |
+| Commit Base URL | `https://github.com/academycopado/Learn-Copado/commits/` |
+| Branch Base URL | `https://github.com/academycopado/Learn-Copado/tree/` |
+| Pull Request Base URL | `https://github.com/academycopado/Learn-Copado/` |
+| Tag Base URL | `https://github.com/academycopado/Learn-Copado/tags/` |
+| Authentication Type | SSH |
+
+3. Click **Generate SSH Key**.
+4. Copy the generated SSH public key.
+
+## 5.3 Add the SSH Key to GitHub
+
+1. Log in to GitHub.
+2. Click your profile icon and select **Settings**.
+3. Navigate to **SSH and GPG keys**.
+4. Click **New SSH Key**.
+5. Enter the following details:
+   - **Title:** Learn Copado Security Key
+   - **Key Type:** Keep the default option.
+   - **Key:** Paste the SSH public key copied from Copado.
+6. Click **Add SSH Key**.
+7. Return to Copado and click **Save**.
+
+## 5.4 Select the Development Pipeline Type
+
+Copado provides two development pipeline approaches:
+
+**A. Sequential Development Pipeline**
+
+In this approach, changes move through Salesforce environments in a predefined sequence.
+
+Example:
+
+**DEV → INT → QA → UAT → STAGING → PROD**
+
+Multiple development environments can connect to a shared Integration environment, after which changes progress through the remaining environments.
+
+**B. Parallel Development Pipeline**
+
+In this approach, multiple development streams can progress independently. It is useful when multiple teams work on different features or releases simultaneously.
+
+**For this example, we will use the Sequential Development Pipeline.**
+
+1. Select **Sequential Development Pipeline**.
+2. Click **Go to Pipeline Builder**.
+
+## 5.5 Open Pipeline Builder
+
+After selecting the Sequential Development Pipeline, Copado automatically generates a predefined pipeline structure.
+
+The template includes the following placeholder environments:
+
+- DEV1
+- DEV2
+- INT
+- QA
+- UAT
+- STAGING
+- HOTFIX
+- PROD
+
+These are generic placeholder environments and are not automatically connected to your actual Salesforce orgs.
+
+### What Should We Do Next?
+
+We need to configure these placeholders according to the actual Salesforce environments identified in Step 1.
+
+For example, if our project follows this deployment structure:
+
+**DEV1 → INT → QA → UAT → PRE-PROD → PROD**
+
+We must update the Pipeline Builder to reflect this structure.
+
+Each environment must be mapped to its corresponding Salesforce org using the credentials created and authenticated in Step 4.
+
+### Expected Outcome
+
+By the end of this step, you should have:
+
+1. Created a new Copado pipeline named Learn Copado.
+2. Created the Learn Copado project.
+3. Configured the GitHub repository using SSH authentication.
+4. Selected the Sequential Development Pipeline.
+5. Opened Pipeline Builder with the predefined environment structure.
+
+The next step is to configure Pipeline Builder and connect the actual Salesforce environments.
