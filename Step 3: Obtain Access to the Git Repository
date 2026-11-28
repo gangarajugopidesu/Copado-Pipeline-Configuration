@@ -1,0 +1,36 @@
+# Step 3: Obtain Access to the Git Repository
+
+After obtaining access to all the required Salesforce environments and the Copado Org, the next step is to obtain access to the project's **Git Repository**.
+
+Git is a distributed version control system used to track, manage, and maintain changes made to application code and configuration files.
+
+In a Copado implementation, Git plays a critical role in managing Salesforce metadata and source code changes throughout the development and deployment lifecycle. Copado integrates with Git repositories to maintain version history, track changes, and support controlled deployments across different Salesforce environments.
+
+### Why Do We Need Git Access?
+
+Git acts as the version control system for the Salesforce development and deployment process.
+
+It helps teams to:
+
+- Maintain version history of Salesforce metadata and code changes.
+- Track changes made by different developers.
+- Maintain branches for different development activities.
+- Compare changes between versions.
+- Manage code reviews and collaboration.
+- Maintain a history of deployments and changes across environments.
+- Support rollback and recovery when required.
+
+### Key Activities
+
+1. Connect with the client or project administrator to identify the Git repository used by the project.
+2. Obtain access to the repository through the appropriate Git platform, such as GitHub, GitLab, or Bitbucket.
+3. Identify the repository associated with the Salesforce project.
+4. Understand the project's branching strategy (for example, feature, development, release, and main branches).
+5. Verify that you have the necessary permissions to clone the repository, create branches, and push changes, based on your project responsibilities.
+6. Confirm that the Git repository can be accessed and integrated with the Copado Org.
+
+### Expected Outcome
+
+By the end of this step, you should have access to the project's Git repository with the required permissions to manage Salesforce metadata and code changes.
+
+This repository will serve as the version control system for tracking and maintaining changes throughout the Copado deployment lifecycle.
