@@ -1,0 +1,38 @@
+# Step 1: Obtain Access to All Required Salesforce Environments
+
+Before configuring a Copado pipeline, the first and most important step is to identify and obtain access to all Salesforce environments involved in the project.
+
+In most Salesforce implementations, multiple environments are maintained to support different stages of the development and deployment lifecycle. The number and purpose of these environments may vary depending on the project's architecture, business requirements, and deployment strategy.
+
+As a Copado Developer or Architect, it is essential to coordinate with the client, Salesforce administrators, and relevant project stakeholders to identify all required Salesforce orgs and obtain the necessary access.
+
+### Example: Typical Salesforce Environment Structure
+
+A project may follow a deployment pipeline similar to the one below:
+
+**DEV1 → INT → QA → UAT → HOTFIX/PRE-PROD → PROD**
+
+| Environment | Purpose |
+|---|---|
+| DEV1 | Initial development and configuration of Salesforce components. |
+| INT | Integration testing with other systems and applications. |
+| QA | Functional testing and quality assurance. |
+| UAT | User Acceptance Testing by business stakeholders. |
+| HOTFIX/PRE-PROD | Validation of emergency fixes or final pre-production changes. |
+| PROD | Live production environment used by business users. |
+
+*Note: This is an example environment structure. Actual environments and their sequence may differ from project to project.*
+
+### Key Activities
+
+1. Connect with the client or project stakeholders to understand the existing Salesforce environment landscape.
+2. Identify all Salesforce orgs required for the deployment lifecycle.
+3. Obtain the necessary login credentials and access permissions for each environment.
+4. Verify that you can successfully log in to every Salesforce org.
+5. Confirm the purpose and deployment sequence of each environment.
+
+### Expected Outcome
+
+By the end of this step, you should have access to all Salesforce environments required for the project.
+
+These orgs will serve as the source and destination environments when configuring the Copado pipeline in the subsequent steps.
