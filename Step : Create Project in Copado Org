@@ -1,0 +1,12 @@
+STEP  : CREATE A PROJECT IN COPADO
+This is the 4th step in copado pipeline connections where all the metadata should be under this project only. 
+We can create a project in copado environment by following the below steps:
+1. Click on App Launcher
+2. Search for CMC SFDX and select it. 
+3. Navigate to the Project tab and click on new. 
+4. Fillout all the below details
+   --> *Project Name
+   --> Start Date
+   --> End Date
+   --> Status
+   --> Select the pipeline which we created specific to this project. 
