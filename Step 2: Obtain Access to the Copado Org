@@ -1,0 +1,25 @@
+# Step 2: Obtain Access to the Copado Org
+
+After obtaining access to all the required Salesforce environments, the next step is to obtain access to the **Copado Org**.
+
+Copado is a Salesforce DevOps platform that runs on the Salesforce platform. It provides tools to manage Salesforce development, version control, deployment pipelines, and release management.
+
+The Copado Org is the Salesforce org where Copado is installed and configured. It acts as the central platform for managing deployment activities across the different Salesforce environments involved in the project.
+
+### Why Do We Need a Copado Org?
+
+The Copado Org is required to configure and manage the deployment pipeline. It allows developers and administrators to establish connections between different Salesforce environments and manage the movement of metadata changes across the deployment lifecycle.
+
+### Key Activities
+
+1. Connect with the client or project administrator to obtain access to the Copado Org.
+2. Verify that Copado is installed and configured in the org.
+3. Ensure that you have the necessary permissions to access Copado features.
+4. Navigate to the **Pipeline Manager** tab.
+5. Verify that the Pipeline Manager is accessible and ready for pipeline configuration.
+
+### Expected Outcome
+
+By the end of this step, you should have access to the Copado Org with the required permissions to configure and manage deployment pipelines.
+
+**Note:** The Copado Org is different from the Salesforce development, testing, and production environments. It serves as the central control point for managing the deployment process across those environments.
