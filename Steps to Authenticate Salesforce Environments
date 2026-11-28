@@ -1,0 +1,39 @@
+### Steps to Authenticate Salesforce Environments
+
+After creating the credential records for all the required Salesforce environments, the next step is to authenticate each Salesforce org with Copado.
+
+Follow the steps below:
+
+1. Navigate to the **Credentials** tab in the CMC SFDX application.
+2. Open the credential record you created for the respective Salesforce environment.
+3. Click on the **Authenticate** tab.
+4. Select the appropriate **Authentication Type**.
+5. Click **Authenticate** to initiate the authentication process.
+6. Copado will redirect you to the Salesforce login page.
+7. Enter the login credentials of the corresponding Salesforce environment and complete the authentication process.
+8. Once authentication is successful, you will be redirected back to the Copado credential configuration page.
+
+Repeat this process for every Salesforce environment.
+
+### Configure Metadata Filters
+
+After successful authentication, Copado provides an option to configure **Metadata Filters** for the respective credential.
+
+Metadata filters help control which Salesforce metadata types are available for selection during the development and deployment process.
+
+You can configure this based on the project's requirements:
+
+- **If Metadata Filters are configured:** Copado restricts metadata selection to the metadata types included in the configured filters.
+- **If Metadata Filters are left blank:** No additional metadata-type restriction is applied through these filters, allowing all supported metadata types to be available for selection.
+
+**Recommendation:** Unless the project has specific requirements to restrict metadata types, leave the Metadata Filters blank to provide flexibility when selecting Salesforce metadata components.
+
+### Expected Outcome
+
+By the end of this step:
+
+1. Credential records should be created for all required Salesforce environments.
+2. Each credential should be successfully authenticated with its corresponding Salesforce org.
+3. Metadata filters should be configured according to the project's requirements.
+
+All Salesforce environments should now be connected and accessible through Copado for subsequent pipeline configuration activities.
